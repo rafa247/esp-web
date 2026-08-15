@@ -9,3 +9,7 @@ services:
         value: 0.0.0.0
       - key: PORT
         value: 10000
+      - key: SERVIDOR_WEB
+        value: https://esp-web-2.onrender.com
+      - key: SERVIDOR_MODULOS
+        value: https://esp-web-2.onrender.com
