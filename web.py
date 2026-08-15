@@ -20,8 +20,14 @@ PUERTO = int(os.environ.get("PORT", "8080"))
 
 CARPETA_WEB = Path(__file__).resolve().parent
 CARPETA_MODULOS = CARPETA_WEB / "modulos"
+CARPETA_DESCARGAS = CARPETA_WEB / "descargas"
 
 CARPETA_MODULOS.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+CARPETA_DESCARGAS.mkdir(
     parents=True,
     exist_ok=True
 )
@@ -569,6 +575,21 @@ class ServidorWebESP(
                 "publicar.html"
 
         }
+
+        descargas = {
+            "/descargas/windows/esp.exe": "esp-windows.exe",
+            "/descargas/macos/esp": "esp-macos",
+            "/descargas/linux/esp": "esp-linux"
+        }
+
+        if camino in descargas:
+
+            self.responder_archivo(
+                CARPETA_DESCARGAS / descargas[camino],
+                "application/octet-stream"
+            )
+
+            return
 
 
         if camino in paginas:

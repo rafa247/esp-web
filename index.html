@@ -90,6 +90,101 @@
             background: #555;
         }
 
+        .descargas {
+
+            max-width: 1000px;
+
+            margin: 28px auto 0;
+
+            padding: 0 20px;
+        }
+
+        .descargas h2 {
+
+            margin: 0 0 8px;
+
+            text-align: center;
+        }
+
+        .descargas > p {
+
+            margin: 0 0 18px;
+
+            text-align: center;
+
+            color: #666;
+        }
+
+        .sistemas {
+
+            display: grid;
+
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+
+            gap: 12px;
+        }
+
+        .sistema {
+
+            display: block;
+
+            width: 100%;
+
+            padding: 16px;
+
+            border: 1px solid #222;
+
+            border-radius: 7px;
+
+            background: #222;
+
+            color: white;
+
+            text-align: center;
+
+            cursor: pointer;
+        }
+
+        .sistema:hover,
+        .sistema:focus-visible {
+
+            background: #444;
+        }
+
+        .sistema strong,
+        .sistema span {
+
+            display: block;
+        }
+
+        .sistema span {
+
+            margin-top: 5px;
+
+            color: #ddd;
+
+            font-size: 13px;
+        }
+
+        .instalacion {
+
+            margin: 14px 0 0;
+
+            padding: 12px 14px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 7px;
+
+            background: white;
+
+            color: #555;
+
+            font-family: monospace;
+
+            text-align: center;
+        }
+
         main {
 
             max-width: 1000px;
@@ -262,6 +357,14 @@
             padding: 20px;
         }
 
+        @media (max-width: 640px) {
+
+            .sistemas {
+
+                grid-template-columns: 1fr;
+            }
+        }
+
     </style>
 
 </head>
@@ -304,6 +407,36 @@
         </a>
 
     </nav>
+
+
+    <section class="descargas" aria-labelledby="titulo-descargas">
+
+        <h2 id="titulo-descargas">Instalar ESP</h2>
+
+        <p>Instala el intérprete y ejecuta archivos con extensión <code>.esp</code>.</p>
+
+        <div class="sistemas">
+
+            <a class="sistema" href="/descargas/windows/esp.exe">
+                <strong>Windows</strong>
+                <span>Descargar ESP</span>
+            </a>
+
+            <a class="sistema" href="/descargas/macos/esp">
+                <strong>macOS</strong>
+                <span>Descargar ESP</span>
+            </a>
+
+            <a class="sistema" href="/descargas/linux/esp">
+                <strong>Linux</strong>
+                <span>Descargar ESP</span>
+            </a>
+
+        </div>
+
+        <p class="instalacion">Después de descargar: ejecuta <code>esp</code> para abrir la consola interactiva.</p>
+
+    </section>
 
 
     <!-- =====================================================
